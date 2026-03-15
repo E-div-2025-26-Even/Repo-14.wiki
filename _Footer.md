@@ -1,4 +1,4 @@
-Pertinent Information Gathering: Autonomous Fire Fighting Robot
+****Pertinent Information Gathering: Autonomous Fire Fighting Robot
 1. Introduction & Need Statement
 The primary objective of this project is to address the need for an autonomous system capable of extinguishing small-scale fires without human intervention. Currently, existing solutions range from static, localized systems (like ceiling-mounted, heat-sensitive sprinklers) to large-scale, human-operated machinery (like the commercial Thermite RS3 remote vehicles used by fire departments). There are also automated extinguisher balls that burst upon reaching high temperatures. For this project, the direct solution to our need statement is an IR-guided Autonomous Rover.
 
