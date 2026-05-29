@@ -2,34 +2,78 @@
 
 ## 7.1 MOTOR SIZING CALCULATIONS
 
-**Weight and Force:**
-Total weight = 1.5 kg
-Total Force (F) = m * g = 1.5 * 9.81 = 14.715 N
-Force per motor (F_m) for 4 motors = 14.715 / 4 = 3.67875 N
+### X-AXIS MOTOR CALCULATIONS (Longitudinal Propulsion):
 
-**Torque Required:**
-Wheel radius (r) = 4 cm / 2 = 0.02 m
-Torque (T) = F_m * r = 3.67875 * 0.02 = 0.0736 N-m
+Mass of the acrylic base plate (half allocation) = 114 gms
 
-THEREFORE:- THE MOTOR SELECTED IS A 100 RPM BO MOTOR WHICH CAN PRODUCE ADEQUATE TORQUE (~0.074 N-m).
+Mass of drive motors (2 x BO motors) = 60 gms
 
-**Power Calculation:**
-Angular velocity (w) = (2 * pi * N) / 60 = (2 * 3.1416 * 100) / 60 = 10.47 rad/s
-Power per motor (P) = T * w = 0.0736 * 10.47 = 0.77 W
-Total Power for 4 motors = 4 * 0.77 = 3.08 W
+Mass of wheels (2 x wheels) = 30 gms
+
+Mass of battery pack allocation = 100 gms
+
+Mass of hardware and payload allocation = 446 gms
+
+Total weight = 750 gms
+
+Total Force = 0.75 kg * 9.81 m/s² = 7.3575 N
+
+Required driving torque per axis (at 0.02 m wheel radius) = 7.3575 * 0.02 = 0.14715 N-m = 147.15 N-mm
+
+Torque shared between 2 motors per axis = 147.15 / 2 = 73.575 N-mm
+
+TOTAL TORQUE (INCLUDING F.O.S = 1.5) = 73.575 * 1.5 = 110.36 N-mm
+
+**THEREFORE:- THE MOTOR SELECTED IS 100 RPM BO MOTOR WHICH PRODUCES A TORQUE OF ~0.074 N-m (74 N-mm) PER MOTOR AND HAS A CURRENT RATING OF 250mA**
 
 ---
 
-## 7.2 ADAPTER AND BATTERY CALCULATIONS
+### Y-AXIS MOTOR CALCULATIONS (Lateral / Steering Propulsion):
 
-**Current Consumption:**
-Current per BO motor = 0.25 A
-Total motor current = 4 * 0.25 = 1.0 A
-Water pump current (9V DC) = 0.5 A
-Total current (I_total) = 1.0 + 0.5 = 1.5 A
+Mass of the acrylic base plate (half allocation) = 114 gms
 
-**Adapter Selection:**
-Safety factor = 1.25
-Required current rating = 1.25 * 1.5 = 1.875 A
+Mass of drive motors (2 x BO motors) = 60 gms
 
-BASED ON THE CURRENT CALCULATIONS, A 9V-2A ADAPTER (OR A BATTERY PACK CAPABLE OF AT LEAST 2A CONTINUOUS DISCHARGE) IS SUITABLE TO RUN THE MOTORS AND PUMP.
+Mass of wheels (2 x wheels) = 30 gms
+
+Mass of battery pack allocation = 95 gms
+
+Mass of nuts and bolts (w/ nylon caps) = 15 gms
+
+Mass of hardware and payload allocation = 436 gms
+
+Total weight = 750 gms
+
+Total Force = 0.75 kg * 9.81 m/s² = 7.3575 N
+
+Required driving torque per axis (at 0.02 m wheel radius) = 7.3575 * 0.02 = 0.14715 N-m = 147.15 N-mm
+
+Torque shared between 2 motors per axis = 147.15 / 2 = 73.575 N-mm
+
+TOTAL TORQUE (INCLUDING F.O.S = 1.5) = 73.575 * 1.5 = 110.36 N-mm
+
+**THEREFORE:- THE MOTOR SELECTED IS 100 RPM BO MOTOR WHICH PRODUCES A TORQUE OF ~0.074 N-m (74 N-mm) PER MOTOR AND HAS A CURRENT RATING OF 250mA**
+
+---
+
+### Z-AXIS MOTOR CALCULATIONS (Water Pumping System):
+
+TOTAL MASS TO BE LIFTED / PUMPED = 150 gms (Water Pump Motor Weight)
+
+TOTAL OPERATING VOLTAGE = 9V DC
+
+Estimated continuous current draw = 500mA (0.5A)
+
+**THEREFORE:- THE MOTOR SELECTED IS 9V DC WATER PUMP MOTOR WHICH CAN DISCHARGE WATER EFFICIENTLY AT THE REQUIRED VOLTAGE**
+
+---
+
+## 7.2 ADAPTER CALCULATIONS:
+
+### ADAPTER SELECTION:
+
+TOTAL CURRENT VALUE = (4 motors * 0.25A) + 0.5A (Pump) = 1.5A
+
+TOTAL CURRENT WITH SAFETY FACTOR = 1.5A * 1.25 = 1.875A
+
+**BASED ON THE POWER VALUE CALCULATIONS A 9V-2A ADAPTER (OR A 3x 3.7V LI-ION BATTERY PACK WITH 2A DISCHARGE CAPABILITY) IS SUITABLE TO RUN THE MOTORS.**
