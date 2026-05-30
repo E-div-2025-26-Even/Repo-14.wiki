@@ -1,79 +1,122 @@
-# Motor and Adapter Selection
-
-## 7.1 MOTOR SIZING CALCULATIONS
-
-### X-AXIS MOTOR CALCULATIONS (Longitudinal Propulsion):
-
-Mass of the acrylic base plate (half allocation) = 114 gms
-
-Mass of drive motors (2 x BO motors) = 60 gms
-
-Mass of wheels (2 x wheels) = 30 gms
-
-Mass of battery pack allocation = 100 gms
-
-Mass of hardware and payload allocation = 446 gms
-
-Total weight = 750 gms
-
-Total Force = 0.75 kg * 9.81 m/s² = 7.3575 N
-
-Required driving torque per axis (at 0.02 m wheel radius) = 7.3575 * 0.02 = 0.14715 N-m = 147.15 N-mm
-
-Torque shared between 2 motors per axis = 147.15 / 2 = 73.575 N-mm
-
-TOTAL TORQUE (INCLUDING F.O.S = 1.5) = 73.575 * 1.5 = 110.36 N-mm
-
-**THEREFORE:- THE MOTOR SELECTED IS 100 RPM BO MOTOR WHICH PRODUCES A TORQUE OF ~0.074 N-m (74 N-mm) PER MOTOR AND HAS A CURRENT RATING OF 250mA**
+# 8.1 MOTOR AND POWER DISTRIBUTION SELECTION 
 
 ---
 
-### Y-AXIS MOTOR CALCULATIONS (Lateral / Steering Propulsion):
+## DC GEAR MOTOR SELECTION (100 RPM)
 
-Mass of the acrylic base plate (half allocation) = 114 gms
+Mass of robot (approx.)  
+= 3 kg  
 
-Mass of drive motors (2 x BO motors) = 60 gms
+W = mg = 3 × 9.81 = 29.43 N  
 
-Mass of wheels (2 x wheels) = 30 gms
+Coefficient of friction  
+μ = 0.1  
 
-Mass of battery pack allocation = 95 gms
+Net force required  
+F = μW = 0.1 × 29.43 = 2.94 N  
 
-Mass of nuts and bolts (w/ nylon caps) = 15 gms
+Wheel radius  
+r = 0.03 m  
 
-Mass of hardware and payload allocation = 436 gms
+Torque required  
+T = F × r = 2.94 × 0.03 = 0.0882 N·m  
 
-Total weight = 750 gms
+T = 0.9 kg·cm  
 
-Total Force = 0.75 kg * 9.81 m/s² = 7.3575 N
-
-Required driving torque per axis (at 0.02 m wheel radius) = 7.3575 * 0.02 = 0.14715 N-m = 147.15 N-mm
-
-Torque shared between 2 motors per axis = 147.15 / 2 = 73.575 N-mm
-
-TOTAL TORQUE (INCLUDING F.O.S = 1.5) = 73.575 * 1.5 = 110.36 N-mm
-
-**THEREFORE:- THE MOTOR SELECTED IS 100 RPM BO MOTOR WHICH PRODUCES A TORQUE OF ~0.074 N-m (74 N-mm) PER MOTOR AND HAS A CURRENT RATING OF 250mA**
+Factor of Safety (FOS = 3)  
+T_final = 0.9 × 3 = 2.7 kg·cm  
 
 ---
 
-### Z-AXIS MOTOR CALCULATIONS (Water Pumping System):
+### MOTOR SELECTION
 
-TOTAL MASS TO BE LIFTED / PUMPED = 150 gms (Water Pump Motor Weight)
+Required torque = 2.7 kg·cm  
 
-TOTAL OPERATING VOLTAGE = 9V DC
-
-Estimated continuous current draw = 500mA (0.5A)
-
-**THEREFORE:- THE MOTOR SELECTED IS 9V DC WATER PUMP MOTOR WHICH CAN DISCHARGE WATER EFFICIENTLY AT THE REQUIRED VOLTAGE**
+Selected motor:  
+- 100 RPM DC geared motor (×4)  
+- Torque rating = 3–5 kg·cm  
 
 ---
 
-## 7.2 ADAPTER CALCULATIONS:
 
-### ADAPTER SELECTION:
+## Power Distribution / Battery Selection
 
-TOTAL CURRENT VALUE = (4 motors * 0.25A) + 0.5A (Pump) = 1.5A
+## Main Battery (8.4V Li-ion)
 
-TOTAL CURRENT WITH SAFETY FACTOR = 1.5A * 1.25 = 1.875A
+Battery Voltage:
 
-**BASED ON THE POWER VALUE CALCULATIONS A 9V-2A ADAPTER (OR A 3x 3.7V LI-ION BATTERY PACK WITH 2A DISCHARGE CAPABILITY) IS SUITABLE TO RUN THE MOTORS.**
+V = 8.4V
+
+Used For:
+- ESP32 Development Board
+- L298N Motor Driver Module
+- Four DC Geared Motors
+
+Motor Current per Motor:
+
+I = 0.6A
+
+Total Current:
+
+I_total = 4 × 0.6
+
+I_total = 2.4A
+
+Power Required by Motors:
+
+P = V × I
+
+P = 8.4 × 2.4
+
+P = 20.16W
+
+Selected Supply:
+- 8.4V Rechargeable Li-ion Battery Pack
+
+---
+
+## Water Pump Power Supply
+
+Pump Rating:
+- 9V DC Water Pump
+
+Power Source:
+- 9V Battery
+
+Pump Switching:
+- Controlled through relay/transistor circuit from ESP32
+
+Selected Supply:
+- 9V Battery
+
+---
+
+## Power Architecture
+
+- 8.4V Li-ion Battery → ESP32 (through voltage regulation)
+- 8.4V Li-ion Battery → L298N Motor Driver
+- 8.4V Li-ion Battery → Four DC Geared Motors
+- 9V Battery → Water Pump
+- ESP32 Control Signal → Relay/Transistor Driver → Water Pump
+
+---
+
+## Final Component Selection
+
+| Component | Selection |
+|------------|------------|
+| Microcontroller | ESP32 |
+| DC Gear Motor | 100 RPM (×4) |
+| Battery 1 | 8.4V Li-ion Rechargeable Battery |
+| Battery 2 | 9V Battery |
+| Water Pump | 9V DC Pump |
+| Motor Driver | L298N |
+
+---
+
+## Conclusion
+
+The robot uses an 8.4V Li-ion battery as the main power source for the ESP32, motor driver, and four DC geared motors. A separate 9V battery powers the water pump. This arrangement improves power stability and ensures reliable operation of the firefighting robot.
+
+
+
